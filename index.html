@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Adeel ❤️</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Comic Sans MS', cursive, sans-serif; }
+    body { margin: 0; background: #fff0f5; color: #000; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+
+    .lock { text-align: center; padding: 40px; background: #ffe6f0; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .lock input { padding: 12px; border-radius: 25px; border: 2px solid #ff4d6d; margin-top: 10px; text-align: center; font-size: 1rem; }
+    .lock h2 { color: #ff1a54; font-size: 2rem; margin-bottom: 10px; }
+
+    .container { display: none; text-align: center; padding: 30px; max-width: 500px; width: 100%; position: relative; }
+
+    .heart { width: 80px; height: 80px; background: #ff4d6d; position: relative; margin: 0 auto 15px; transform: rotate(-45deg); animation: pop 1s infinite; }
+    .heart::before, .heart::after { content: ''; width: 80px; height: 80px; background: #ff4d6d; border-radius: 50%; position: absolute; }
+    .heart::before { top: -40px; left: 0; }
+    .heart::after { left: 40px; top: 0; }
+    @keyframes pop { 0%,100%{transform: scale(1) rotate(-45deg);} 50%{transform: scale(1.2) rotate(-45deg);} }
+
+    .banner { background: linear-gradient(135deg,#ff4d6d,#ff99c8); color: white; padding: 25px; border-radius: 20px; font-size: 1.5rem; margin-bottom: 25px; min-height: 90px; display: flex; align-items: center; justify-content: center; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+
+    .question { font-size: 1.4rem; margin-bottom: 20px; color: #ff1a54; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+
+    .buttons, .extra-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 25px; }
+    button { padding: 15px 28px; font-size: 1.1rem; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; transition: all 0.2s; box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+    .yes { background: #ff1a54; color: white; }
+    .yes:hover { transform: scale(1.1); box-shadow: 0 8px 15px rgba(0,0,0,0.3); }
+    .no { background: #333; color: white; position: relative; }
+    .extra { background: #fff; border: 2px solid #ff4d6d; font-size: 1rem; color: #ff1a54; }
+    .extra:hover { background: #ffccd9; }
+
+    .float-heart { position: fixed; bottom: -20px; font-size: 25px; animation: floatUp 6s linear infinite; opacity: 0.8; }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-110vh); } }
+
+    .confetti { position: fixed; inset: 0; pointer-events: none; display: none; }
+    .confetti span { position: absolute; width: 12px; height: 12px; border-radius: 50%; animation: fall 3s linear infinite; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: #fff0f5; padding: 30px; border-radius: 25px; max-width: 500px; max-height: 80vh; overflow-y: auto; text-align: left; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    .close { text-align: right; cursor: pointer; font-weight: bold; font-size: 1.2rem; }
+    .modal-content p { font-size: 1rem; line-height: 1.5; }
+
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD -->
+  <div class="lock" id="lock">
+    <h2>🔒 Enter the password</h2>
+    <p>🔑 First kiss</p>
+    <p style="font-size:0.9rem;">(hint: ddmmyy)</p>
+    <input type="text" id="password" placeholder="ddmmyy" />
+    <br><br>
+    <button onclick="unlock()">Unlock ❤️</button>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <source src="https://dl.dropboxusercontent.com/scl/fi/f2xi03bqwyy00d5zsx2pt/jhol.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="main">
+    <div class="heart"></div>
+    <div class="banner" id="banner"></div>
+    <div class="question">Adeel, do you love me?</div>
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES</button>
+      <button class="no" id="noBtn">NO</button>
+    </div>
+    <div class="extra-buttons">
+      <button class="extra" onclick="openModal('stress')">❤️ When you're stressed</button>
+      <button class="extra" onclick="openModal('sad')">💙 When you're sad</button>
+      <button class="extra" onclick="openModal('happy')">💛 When you're happy</button>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="close" onclick="closeModal()">✖</div>
+      <div id="modalText"></div>
+    </div>
+  </div>
+
+  <script>
+    function unlock() {
+      if (document.getElementById('password').value === '171025') {
+        document.getElementById('lock').style.display = 'none';
+        document.getElementById('main').style.display = 'block';
+        document.getElementById('music').play();
+        spawnHearts();
+      } else alert('Hint: ddmmyy 😉');
+    }
+
+    const messages = ['Hi Buttercups', 'I am so proud of you for working so hard', 'I LOVE YOU'];
+    let index = 0;
+    const banner = document.getElementById('banner');
+    banner.textContent = messages[0];
+    setInterval(() => { index = (index + 1) % messages.length; banner.textContent = messages[index]; }, 2500);
+
+    function sayYes() {
+      const confetti = document.getElementById('confetti');
+      confetti.style.display = 'block'; confetti.innerHTML = '';
+      const colors = ['#ff1a54','#ff99c8','#fff','#ff4d6d','#1e90ff'];
+      for (let i = 0; i < 150; i++) {
+        const c = document.createElement('span');
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration = 2 + Math.random()*2 + 's';
+        confetti.appendChild(c);
+      }
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('touchstart', moveNo);
+    function moveNo() { noBtn.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`; }
+
+    const texts = {
+      stress: `Breathe first okay 😭\n\nYou are never alone. I’m always here for you. 🤍`,
+      sad: `On your worst days, I’m still yours. Still here. 🥺`,
+      happy: `Your happiness is my favourite thing in the world 😌`
+    };
+
+    function openModal(type) { document.getElementById('modalText').innerText = texts[type]; document.getElementById('modal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    function spawnHearts() {
+      setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'float-heart';
+        h.innerText = '❤️';
+        h.style.left = Math.random()*100 + 'vw';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
